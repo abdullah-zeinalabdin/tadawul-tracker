@@ -174,7 +174,8 @@
         "name": "LUBEREF",
         "short_name": "Luberef",
         "shariaCompliant": true,
-        "sector": "Materials"
+        "sector": "Materials",
+        "domain": "luberef.com"
     },
     {
         "ticker": "2240",
@@ -1475,7 +1476,8 @@
         "name": "AL MAATHER REIT",
         "short_name": "Al Maather",
         "shariaCompliant": false,
-        "sector": "REITs"
+        "sector": "REITs",
+        "domain": "obic.com.sa"
     },
     {
         "ticker": "4335",
