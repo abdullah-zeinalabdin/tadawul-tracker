@@ -3,6 +3,7 @@ import { User } from "../models/UserModel.js";
 import { Transaction } from "../models/TransactionModel.js";
 import { fetchMarketSummary, fetchQuotes } from "../services/dataProvider.js";
 import { Snapshot } from "../models/SnapshotModel.js";
+import { snapshotDateFor } from "./snapshotDateFor.js";
 
 export const runDailySnapshot = async() => {
     try {
@@ -11,8 +12,7 @@ export const runDailySnapshot = async() => {
         const marketData = await fetchMarketSummary();
         const tasiValue = marketData.index_value;
         
-        const date = new Date();
-        date.setUTCHours(0, 0, 0, 0);
+        const date = snapshotDateFor(new Date());
 
         for(const user of users) {
             const transactions = await Transaction.find({ userId: user._id });
@@ -86,9 +86,10 @@ export const runDailySnapshot = async() => {
     }
     catch(error) {
         console.error("Daily snapshot job failed entirely:", error);
+        throw error;
     }
 }
 
-cron.schedule("0 17 * * 0-4", runDailySnapshot, {
+cron.schedule("0 17 * * 0-4", () => { runDailySnapshot().catch(() => {}); }, {
     timezone: "Asia/Dubai"
 });
