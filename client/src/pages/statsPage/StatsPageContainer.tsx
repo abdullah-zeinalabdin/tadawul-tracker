@@ -3,6 +3,7 @@ import MainStatsCardContainer from "./mainStatsCard/MainStatsCardContainer";
 import SectorAllocationContainer from "./sectorAllocation/SectorAllocationContainer";
 import PerformanceAttributionContainer from "./performanceAttribution/PerformanceAttributionContainer";
 import MonthlyInvestedContainer from "./monthlyInvested/MonthlyInvestedContainer";
+import DailyReturnsContainer from "./riskMetrics/DailyReturnsContainer";
 export default function StatsPageContainer() {
     return (
         <Grid container spacing={3}>
@@ -24,6 +25,11 @@ export default function StatsPageContainer() {
             <Grid size={12}>
                 <Stack>
                     <MonthlyInvestedContainer />
+                </Stack>
+            </Grid>
+            <Grid size={12}>
+                <Stack>
+                    <DailyReturnsContainer />
                 </Stack>
             </Grid>
         </Grid>
