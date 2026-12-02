@@ -1,4 +1,4 @@
-import type { SnapshotData } from "../../../context/useSnapshots";
+import type { SnapshotData } from "../../../../context/useSnapshots";
 
 export interface DailyReturnsItem {
     date: string,

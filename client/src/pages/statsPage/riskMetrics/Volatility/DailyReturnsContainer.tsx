@@ -1,7 +1,7 @@
 import { Stack, Typography, useTheme } from "@mui/material";
-import { widgetsBaseStyles } from "../../../styles/sxStyles";
+import { widgetsBaseStyles } from "../../../../styles/sxStyles";
 import { useMemo } from "react";
-import { useSnapshots } from "../../../context/useSnapshots";
+import { useSnapshots } from "../../../../context/useSnapshots";
 import { deriveVolatility } from "./deriveVolatility";
 import { deriveDailyReturns } from "./deriveDailyReturns";
 import DailyReturnsChart from "./DailyReturnsChart";
