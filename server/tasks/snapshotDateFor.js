@@ -15,4 +15,12 @@ export function snapshotDateFor(now = new Date()) {
 
     riyadh.setUTCHours(0, 0, 0, 0);
     return riyadh;
-}
+};
+
+export function isMarketHours(now = new Date()) {
+    const riyadh = new Date(now.getTime() + 3 * 60 * 60 * 1000);
+    const day = riyadh.getUTCDay();
+    if (day === 5 || day === 6) return false; // Fri/Sat closed
+    const minutes = riyadh.getUTCHours() * 60 + riyadh.getUTCMinutes();
+    return minutes >= 10 * 60 && minutes < 15 * 60 + 30;
+};

@@ -3,10 +3,13 @@ import { User } from "../models/UserModel.js";
 import { Transaction } from "../models/TransactionModel.js";
 import { fetchMarketSummary, fetchQuotes } from "../services/dataProvider.js";
 import { Snapshot } from "../models/SnapshotModel.js";
-import { snapshotDateFor } from "./snapshotDateFor.js";
+import { isMarketHours, snapshotDateFor } from "./snapshotDateFor.js";
 
 export const runDailySnapshot = async() => {
     try {
+        if (isMarketHours(new Date())) {
+            throw new Error("Refusing to snapshot during market hours");
+        }
         const users = await User.find({});
 
         const marketData = await fetchMarketSummary();
