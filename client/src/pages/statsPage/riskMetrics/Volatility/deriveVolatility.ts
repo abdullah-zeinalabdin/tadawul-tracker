@@ -1,7 +1,5 @@
+import { MIN_RETURNS, TRADING_DAYS } from "../constants";
 import type { DailyReturnsItem } from "./deriveDailyReturns";
-
-const MIN_RETURNS = 5;
-const TRADING_DAYS = 250;
 
 export interface VolatilityResult {
     daily: number,

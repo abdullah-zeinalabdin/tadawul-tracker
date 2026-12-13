@@ -1,12 +1,11 @@
 import type { SnapshotData } from "../../../../context/useSnapshots";
+import { DAY_MS } from "../constants";
 
 export interface DailyReturnsItem {
     date: string,
     portfolio: number,
     tasi: number
 }
-
-const DAY_MS = 86_400_000;
 
 function isConsecutiveTradingDay(prevDate: string, currentDate: string): boolean {
     const prev = new Date(prevDate);

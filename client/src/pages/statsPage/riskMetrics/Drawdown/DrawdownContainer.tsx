@@ -5,6 +5,8 @@ import { useMemo } from "react";
 import { useSnapshots } from "../../../../context/useSnapshots";
 import { deriveDailyReturns } from "../Volatility/deriveDailyReturns";
 import { deriveDrawdown } from "./deriveDrawdown";
+import InfoTip from "../../../../shared/InfoTip";
+import { drawdownTip } from "../tips";
 
 export default function DrawdownContainer() {
     const theme = useTheme();
@@ -16,7 +18,11 @@ export default function DrawdownContainer() {
 
     return (
         <Stack sx={widgetsBaseStyles(theme)} spacing={2}>
-            <Typography variant="h2">Max Drawdown</Typography>
+            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                <Typography variant="h2">Worst drop from a high (Max Drawdown)</Typography>
+                <InfoTip {...drawdownTip(drawdown?.maxDrawdown, drawdown?.currentDrawdown)} />
+            </Stack>
+
             {drawdown ? (
                 <DrawdownChart portfolio={drawdown.series} tasi={tasiDrawdown?.series} />
             ) : (

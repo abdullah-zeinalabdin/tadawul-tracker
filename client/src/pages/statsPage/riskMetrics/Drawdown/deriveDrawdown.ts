@@ -1,7 +1,5 @@
+import { MIN_RETURNS } from "../constants";
 import type { DailyReturnsItem } from "../Volatility/deriveDailyReturns";
-
-
-const MIN_RETURNS = 5;
 
 export interface DrawdownPoint {
     date: string,

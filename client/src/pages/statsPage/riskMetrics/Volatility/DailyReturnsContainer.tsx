@@ -5,6 +5,8 @@ import { useSnapshots } from "../../../../context/useSnapshots";
 import { deriveVolatility } from "./deriveVolatility";
 import { deriveDailyReturns } from "./deriveDailyReturns";
 import DailyReturnsChart from "./DailyReturnsChart";
+import InfoTip from "../../../../shared/InfoTip";
+import { dailyReturnsTip } from "../tips";
 
 export default function DailyReturnsContainer() {
     const theme = useTheme();
@@ -15,13 +17,13 @@ export default function DailyReturnsContainer() {
 
     return (
         <Stack sx={widgetsBaseStyles(theme)} spacing={2}>
-            <Typography variant="h2">Daily Returns</Typography>
+            <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
+                <Typography variant="h2">Daily Swings (Volatility)</Typography>
+                <InfoTip {...dailyReturnsTip(volatility?.daily)} />
+            </Stack>
 
             {volatility ? (
                 <>
-                    <Typography variant="body2" color="text.secondary">
-                        Colored bars are your portfolio, gray bars are TASI. Your typical daily swing is about ±{(volatility.daily * 100).toFixed(2)}%.
-                    </Typography>
                     <DailyReturnsChart returns={returns} />
                 </>
             ) : (
