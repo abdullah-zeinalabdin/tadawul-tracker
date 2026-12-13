@@ -5,6 +5,7 @@ import PerformanceAttributionContainer from "./performanceAttribution/Performanc
 import MonthlyInvestedContainer from "./monthlyInvested/MonthlyInvestedContainer";
 import DailyReturnsContainer from "./riskMetrics/Volatility/DailyReturnsContainer";
 import DrawdownContainer from "./riskMetrics/Drawdown/DrawdownContainer";
+import BetaContainer from "./riskMetrics/Beta/BetaContainer";
 export default function StatsPageContainer() {
     return (
         <Grid container spacing={3}>
@@ -36,6 +37,11 @@ export default function StatsPageContainer() {
             <Grid size={12}>
                 <Stack>
                     <DrawdownContainer />
+                </Stack>
+            </Grid>
+            <Grid size={12}>
+                <Stack>
+                    <BetaContainer />
                 </Stack>
             </Grid>
         </Grid>
